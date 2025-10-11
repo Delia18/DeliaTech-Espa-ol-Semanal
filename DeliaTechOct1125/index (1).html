@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Estratégico DeliaTech Weekly - Octubre 2025</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Design System Variables */
+        :root {
+            /* Professional Color Palette */
+            --color-primary: #001F3F;
+            --color-secondary: #007BFF;
+            --color-accent: #AED6F1;
+            --color-text-primary: #FFFFFF;
+            --color-text-secondary: #AED6F1;
+            --color-background: #001F3F;
+            --color-surface: rgba(0, 123, 255, 0.1);
+            --color-hover: rgba(0, 123, 255, 0.2);
+            
+            /* Typography */
+            --font-family-base: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            --font-size-xs: 12px;
+            --font-size-sm: 14px;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 24px;
+            --font-size-2xl: 32px;
+            --font-size-3xl: 48px;
+            
+            /* Spacing */
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-40: 40px;
+            --space-48: 48px;
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 16px rgba(0, 123, 255, 0.2);
+            
+            /* Animation */
+            --duration-fast: 0.3s;
+            --duration-normal: 0.5s;
+            --duration-slow: 1.5s;
+        }
+        
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-20);
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Header Styles */
+        .header {
+            text-align: center;
+            padding: var(--space-48) 0;
+            animation: fadeInDown var(--duration-slow) ease-out;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #003366 100%);
+        }
+        
+        .header h1 {
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--space-16);
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--color-accent);
+            margin-bottom: var(--space-24);
+            line-height: 1.4;
+        }
+        
+        .header .intro {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            padding: var(--space-40) 0;
+            text-align: center;
+            animation: fadeInUp var(--duration-slow) ease-out;
+        }
+        
+        .filter-container {
+            display: inline-block;
+            background: var(--color-surface);
+            padding: var(--space-20);
+            border-radius: var(--radius-lg);
+            border: 2px solid rgba(0, 123, 255, 0.3);
+        }
+        
+        .filter-label {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-12);
+            color: var(--color-accent);
+        }
+        
+        .filter-select {
+            padding: var(--space-12) var(--space-20);
+            font-size: var(--font-size-base);
+            background: var(--color-primary);
+            color: var(--color-text-primary);
+            border: 2px solid var(--color-secondary);
+            border-radius: var(--radius-sm);
+            outline: none;
+            cursor: pointer;
+            transition: all var(--duration-fast) ease;
+        }
+        
+        .filter-select:hover {
+            background: var(--color-secondary);
+            transform: scale(1.05);
+        }
+        
+        .filter-explanation {
+            margin-top: var(--space-12);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Executive Summary */
+        .executive-summary {
+            margin: var(--space-40) 0;
+            animation: fadeInUp var(--duration-slow) ease-out 0.3s both;
+        }
+        
+        .summary-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            border: 2px solid rgba(0, 123, 255, 0.3);
+            box-shadow: var(--shadow-md);
+            transition: all var(--duration-fast) ease;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .summary-title {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-20);
+            color: var(--color-accent);
+            text-align: center;
+        }
+        
+        .summary-content {
+            font-size: var(--font-size-base);
+            line-height: 1.7;
+            margin-bottom: var(--space-20);
+        }
+        
+        .summary-expanded {
+            display: none;
+            margin-top: var(--space-20);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+        
+        .expand-btn {
+            background: var(--color-secondary);
+            color: var(--color-text-primary);
+            border: none;
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            transition: all var(--duration-fast) ease;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .expand-btn:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
+        
+        /* Main Announcements */
+        .announcements-section {
+            margin: var(--space-40) 0;
+            animation: fadeInUp var(--duration-slow) ease-out 0.6s both;
+        }
+        
+        .section-title {
+            font-size: var(--font-size-xl);
+            text-align: center;
+            margin-bottom: var(--space-32);
+            color: var(--color-accent);
+        }
+        
+        .announcements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-24);
+        }
+        
+        .announcement-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            border: 2px solid rgba(0, 123, 255, 0.3);
+            cursor: pointer;
+            transition: all var(--duration-fast) ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .announcement-card:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-secondary);
+        }
+        
+        .announcement-card h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-16);
+            color: var(--color-accent);
+        }
+        
+        .announcement-card p {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+        
+        .announcement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--color-secondary);
+            transform: scaleY(0);
+            transition: transform var(--duration-fast) ease;
+        }
+        
+        .announcement-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        /* Sources Section */
+        .sources-section {
+            margin: var(--space-40) 0;
+            animation: fadeInUp var(--duration-slow) ease-out 0.9s both;
+        }
+        
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+        }
+        
+        .source-link {
+            display: block;
+            background: var(--color-surface);
+            padding: var(--space-16);
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            color: var(--color-text-primary);
+            border: 1px solid rgba(0, 123, 255, 0.3);
+            transition: all var(--duration-fast) ease;
+            text-align: center;
+        }
+        
+        .source-link:hover {
+            background: var(--color-hover);
+            border-color: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+        
+        /* Charts Section */
+        .charts-section {
+            margin: var(--space-40) 0;
+            animation: bounceIn 7s ease-out 1.2s both;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: var(--space-32);
+        }
+        
+        .chart-container {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            border: 2px solid rgba(0, 123, 255, 0.3);
+            position: relative;
+            height: 400px;
+        }
+        
+        .chart-title {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-20);
+            color: var(--color-accent);
+            text-align: center;
+        }
+        
+        .chart-explanation {
+            margin-top: var(--space-16);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            text-align: center;
+            line-height: 1.5;
+        }
+        
+        .chart-canvas {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            animation: fadeIn var(--duration-fast) ease;
+        }
+        
+        .modal-content {
+            background-color: var(--color-primary);
+            margin: 5% auto;
+            padding: var(--space-32);
+            border: 2px solid var(--color-secondary);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideIn var(--duration-normal) ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close {
+            color: var(--color-accent);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color var(--duration-fast) ease;
+        }
+        
+        .close:hover {
+            color: var(--color-text-primary);
+        }
+        
+        .modal h3 {
+            color: var(--color-accent);
+            margin-bottom: var(--space-20);
+            font-size: var(--font-size-xl);
+        }
+        
+        .modal p {
+            margin-bottom: var(--space-16);
+            line-height: 1.6;
+        }
+        
+        .modal ul {
+            margin-left: var(--space-20);
+            margin-bottom: var(--space-16);
+        }
+        
+        .modal li {
+            margin-bottom: var(--space-8);
+            color: var(--color-text-secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--space-12);
+            }
+            
+            .header h1 {
+                font-size: var(--font-size-xl);
+            }
+            
+            .header .subtitle {
+                font-size: var(--font-size-base);
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .announcements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: var(--space-20);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .chart-container {
+                height: 350px;
+            }
+            
+            .chart-canvas {
+                height: 250px;
+            }
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-20 {
+            margin-bottom: var(--space-20);
+        }
+        
+        .fade-transition {
+            transition: opacity var(--duration-fast) ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Alert -->
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                alert('¡Bienvenido al Dashboard Estratégico de DeliaTech! Filtre categorías para insights personalizados – Delia, MSc Rutgers University');
+            }, 1000);
+        });
+    </script>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>Dashboard Estratégico DeliaTech Weekly - Octubre 2025</h1>
+            <p class="subtitle">Insights en IA, Tecnología y Fintech para Profesionales en Perú y LATAM – Por Delia, MSc en Rutgers University (EE.UU.), Consultora Estratégica para el Mercado Peruano</p>
+            <p class="intro">Este dashboard ofrece análisis verificados para optimizar sus operaciones contables y financieras, con un enfoque en el cumplimiento normativo (SUNAT/SBS) y el crecimiento sostenible de MYPES</p>
+        </div>
+    </header>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <label class="filter-label" for="categoryFilter">Filtrar por Categoría:</label>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="todas">Todas</option>
+                    <option value="ia-contabilidad">IA en Contabilidad</option>
+                    <option value="pagos-digitales">Pagos Digitales</option>
+                    <option value="startups-fintech">Startups Fintech</option>
+                    <option value="regulaciones-banking">Regulaciones Open Banking</option>
+                </select>
+                <p class="filter-explanation">Seleccione una categoría para explorar insights específicos, respaldados por datos de fuentes autorizadas como BCRP y PwC</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Summary -->
+    <section class="executive-summary">
+        <div class="container">
+            <div class="summary-card">
+                <h2 class="summary-title">Resumen Ejecutivo</h2>
+                <p class="summary-content">
+                    México alcanzó hito histórico superando a Brasil en financiamiento VC ($474.1M vs $197.7M), pagos digitales en Perú crecieron +89% interanual (591 transacciones/adulto), SBS lanzó Departamento Finanzas Abiertas con roadmap 2 años, ecosistema LATAM atrajo $2.6B (+73% vs 2023), IA en contabilidad creció 26% con ROI 3x en 6 meses para MYPES.
+                </p>
+                <div class="summary-expanded" id="summaryExpanded">
+                    <p><strong>Análisis Estratégico Ampliado:</strong></p>
+                    <p>Este resumen consolida datos estratégicos para apoyar decisiones informadas en el contexto peruano, alineado con metas de formalización al 60% para 2027 (SUNAT). Los cambios estructurales incluyen:</p>
+                    <ul>
+                        <li><strong>Madurez del Ecosistema:</strong> México demuestra consolidación con rondas más grandes pero menos numerosas</li>
+                        <li><strong>Regulación Proactiva:</strong> El Departamento de Finanzas Abiertas de la SBS posiciona a Perú como líder regional</li>
+                        <li><strong>Adopción Masiva:</strong> 591 transacciones digitales por adulto indican cambio comportamental irreversible</li>
+                        <li><strong>ROI Comprobado:</strong> IA en contabilidad muestra retornos 3x, democratizando acceso tecnológico</li>
+                    </ul>
+                </div>
+                <button class="expand-btn" onclick="toggleSummary()">Expandir Análisis</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Announcements -->
+    <section class="announcements-section">
+        <div class="container">
+            <h2 class="section-title">Anuncios Principales</h2>
+            <div class="announcements-grid" id="announcementsGrid">
+                <div class="announcement-card" data-category="startups-fintech" onclick="openModal('modal1')">
+                    <h3>México Lidera Financiamiento VC por Primera Vez</h3>
+                    <p>$474.1M vs $197.7M de Brasil, con rondas destacadas: Kavak $127M (SoftBank), Klar $170M (Serie C), Clara $80M. Marca cambio estructural hacia consolidación del ecosistema.</p>
+                </div>
+                
+                <div class="announcement-card" data-category="regulaciones-banking" onclick="openModal('modal2')">
+                    <h3>SBS Crea Departamento Finanzas Abiertas</h3>
+                    <p>Roadmap open banking 2 años bajo liderazgo de Claudia Cánepa Silva. Posiciona a Perú como pionero regional en regulación fintech proactiva.</p>
+                </div>
+                
+                <div class="announcement-card" data-category="pagos-digitales" onclick="openModal('modal3')">
+                    <h3>Pagos Digitales Perú +89% Interanual</h3>
+                    <p>591 transacciones/adulto (1.6 diarias), e-commerce $8.7M (+18%). BCRP y CAPECE confirman adopción masiva irreversible en el mercado peruano.</p>
+                </div>
+                
+                <div class="announcement-card" data-category="ia-contabilidad" onclick="openModal('modal4')">
+                    <h3>IA Contabilidad ROI 3x en 6 Meses</h3>
+                    <p>Adopción creció 26%, herramientas desde $25/mes democratizan acceso. PwC confirma ROI promedio 3x para MYPES que implementan automatización contable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sources Section -->
+    <section class="sources-section">
+        <div class="container">
+            <h2 class="section-title">Fuentes y Referencias Verificadas</h2>
+            <div class="sources-grid">
+                <a href="https://www.bcrp.gob.pe" target="_blank" class="source-link">BCRP - Banco Central</a>
+                <a href="https://www.sbs.gob.pe" target="_blank" class="source-link">SBS - Superintendencia</a>
+                <a href="https://www.sunat.gob.pe" target="_blank" class="source-link">SUNAT - Tributación</a>
+                <a href="https://www.pwc.com/pe" target="_blank" class="source-link">PwC LATAM</a>
+                <a href="https://www.crunchbase.com" target="_blank" class="source-link">Crunchbase</a>
+                <a href="https://www.qedinvestors.com" target="_blank" class="source-link">QED Investors</a>
+                <a href="https://www.iadb.org" target="_blank" class="source-link">IDB - Banco Desarrollo</a>
+                <a href="https://www.capece.org.pe" target="_blank" class="source-link">CAPECE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Charts -->
+    <section class="charts-section">
+        <div class="container">
+            <h2 class="section-title">Visualizaciones Interactivas</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3 class="chart-title">Financiamiento VC LATAM H1 2025</h3>
+                    <div class="chart-canvas">
+                        <canvas id="vcChart"></canvas>
+                    </div>
+                    <p class="chart-explanation">Este visual ilustra el cambio histórico en liderazgo de financiamiento, facilitando la planificación estratégica para contadores en Perú</p>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Adopción IA Contabilidad por País 2025</h3>
+                    <div class="chart-canvas">
+                        <canvas id="aiChart"></canvas>
+                    </div>
+                    <p class="chart-explanation">Análisis comparativo regional para posicionar oportunidades de consultoría especializada en automatización contable</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Windows -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal1')">&times;</span>
+            <h3>México: Liderazgo Histórico en Financiamiento VC</h3>
+            <p><strong>Análisis Detallado:</strong></p>
+            <p>México logró por primera vez superar a Brasil en dólares de capital de riesgo invertidos, marcando un hito de madurez del ecosistema fintech mexicano.</p>
+            <ul>
+                <li><strong>Kavak - $127M:</strong> Liderado por SoftBank, consolida plataforma de vehículos usados</li>
+                <li><strong>Klar - $170M:</strong> Serie C fortalece posición en servicios financieros digitales</li>
+                <li><strong>Clara - $80M:</strong> Expansión en gestión de gastos corporativos</li>
+            </ul>
+            <p><strong>Implicación para Consultores:</strong> La consolidación mexicana sugiere oportunidades similares en Perú para startups en etapas tempranas que busquen escalar regionalmente.</p>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal2')">&times;</span>
+            <h3>SBS: Departamento de Finanzas Abiertas</h3>
+            <p><strong>Roadmap Estratégico 2025-2027:</strong></p>
+            <p>La Superintendencia de Banca, Seguros y AFP estableció el Departamento de Finanzas Abiertas bajo el liderazgo de Claudia Cánepa Silva.</p>
+            <ul>
+                <li><strong>Objetivo:</strong> Implementar open banking en 2 años</li>
+                <li><strong>Beneficios MYPES:</strong> Auditorías 50% más eficientes, acceso a créditos en 24h</li>
+                <li><strong>Reducción:</strong> Trámites burocráticos simplificados</li>
+            </ul>
+            <p><strong>Para Contadores:</strong> Prepararse para integrar APIs bancarias en workflows contables, posicionándose como especialistas en compliance de datos financieros.</p>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal3')">&times;</span>
+            <h3>Explosión de Pagos Digitales en Perú</h3>
+            <p><strong>Métricas de Adopción Masiva:</strong></p>
+            <p>El BCRP reporta crecimiento del +89% interanual en pagos digitales, con 591 transacciones promedio por adulto.</p>
+            <ul>
+                <li><strong>Frecuencia:</strong> 1.6 transacciones diarias por persona</li>
+                <li><strong>E-commerce:</strong> $8.7M con crecimiento del +18%</li>
+                <li><strong>Plataformas:</strong> Yape, Plin, Tunki dominan el mercado</li>
+            </ul>
+            <p><strong>Oportunidad Contable:</strong> 73% de peruanos prevé reemplazo total de tarjetas físicas en 5 años, requiriendo reconciliación automática de múltiples billeteras digitales.</p>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modal4')">&times;</span>
+            <h3>IA en Contabilidad: Democratización y ROI</h3>
+            <p><strong>Transformación Accesible:</strong></p>
+            <p>PwC documenta crecimiento del 26% en adopción de IA contable, con herramientas desde $25/mes democratizando el acceso tecnológico.</p>
+            <ul>
+                <li><strong>ROI Promedio:</strong> 3x retorno en 6 meses para MYPES</li>
+                <li><strong>Herramientas Clave:</strong> Nubox ($50/mes), Alegra ($25/mes), Defontana</li>
+                <li><strong>Beneficios:</strong> 50% reducción tiempo transacciones, reportes 2x más rápidos</li>
+            </ul>
+            <p><strong>Implementación Estratégica:</strong> Enfocarse en procesos de alto volumen con ROI medible, especialmente conciliación bancaria y categorización automática de gastos.</p>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let vcChart, aiChart;
+        const originalAnnouncements = document.querySelectorAll('.announcement-card');
+        
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+        });
+        
+        // VC Funding Chart
+        function initializeCharts() {
+            // VC Funding Line Chart
+            const vcCtx = document.getElementById('vcChart').getContext('2d');
+            vcChart = new Chart(vcCtx, {
+                type: 'line',
+                data: {
+                    labels: ['México', 'Brasil', 'Argentina', 'Chile'],
+                    datasets: [{
+                        label: 'Financiamiento VC H1 2025 (Millones USD)',
+                        data: [474.1, 197.7, 500, 318],
+                        borderColor: '#AED6F1',
+                        backgroundColor: 'rgba(174, 214, 241, 0.2)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        pointBackgroundColor: '#007BFF',
+                        pointBorderColor: '#FFFFFF',
+                        pointBorderWidth: 2,
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#FFFFFF',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 31, 63, 0.9)',
+                            titleColor: '#AED6F1',
+                            bodyColor: '#FFFFFF',
+                            borderColor: '#007BFF',
+                            borderWidth: 1,
+                            callbacks: {
+                                afterBody: function(context) {
+                                    const country = context[0].label;
+                                    const insights = {
+                                        'México': 'ROI: Rondas grandes, menos numerosas. Madurez del ecosistema.',
+                                        'Brasil': 'Fortaleza: Mayor número de operaciones (25 rondas).',
+                                        'Argentina': 'Distribución: 22 rondas, diversificación sectorial.',
+                                        'Chile': 'Volumen: 35 operaciones, ecosistema fragmentado.'
+                                    };
+                                    return insights[country] || '';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#FFFFFF',
+                                callback: function(value) {
+                                    return '$' + value + 'M';
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(174, 214, 241, 0.2)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#FFFFFF'
+                            },
+                            grid: {
+                                color: 'rgba(174, 214, 241, 0.2)'
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 6000,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+            
+            // AI Adoption Bar Chart
+            const aiCtx = document.getElementById('aiChart').getContext('2d');
+            aiChart = new Chart(aiCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Brasil', 'México', 'Colombia', 'Chile', 'Perú'],
+                    datasets: [{
+                        label: 'Adopción IA Contabilidad 2025 (%)',
+                        data: [48, 36, 32, 29, 22],
+                        backgroundColor: [
+                            '#1FB8CD',
+                            '#FFC185', 
+                            '#B4413C',
+                            '#ECEBD5',
+                            '#5D878F'
+                        ],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#FFFFFF',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 31, 63, 0.9)',
+                            titleColor: '#AED6F1',
+                            bodyColor: '#FFFFFF',
+                            borderColor: '#007BFF',
+                            borderWidth: 1,
+                            callbacks: {
+                                afterBody: function(context) {
+                                    const country = context[0].label;
+                                    const opportunities = {
+                                        'Brasil': 'Oportunidad: Liderazgo establecido, mercado saturado',
+                                        'México': 'Potencial: Crecimiento acelerado, inversión VC',
+                                        'Colombia': 'Emergente: Startups innovadoras, Akua con 20+ agentes IA',
+                                        'Chile': 'Estable: Adopción gradual, oportunidades nicho',
+                                        'Perú': 'Explosivo: Mayor potencial crecimiento, mercado abierto'
+                                    };
+                                    return opportunities[country] || '';
+                                }
+                            }
+                        }
+                    },
+                    onClick: function(event, elements) {
+                        if (elements.length > 0) {
+                            const country = this.data.labels[elements[0].index];
+                            alert(`${country}: Explore oportunidades de consultoría especializada en automatización contable para posicionarse como líder regional.`);
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 50,
+                            ticks: {
+                                color: '#FFFFFF',
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(174, 214, 241, 0.2)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#FFFFFF'
+                            },
+                            grid: {
+                                color: 'rgba(174, 214, 241, 0.2)'
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 7000,
+                        easing: 'easeInOutQuart',
+                        delay: function(context) {
+                            return context.dataIndex * 200;
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Filter Functionality
+        document.getElementById('categoryFilter').addEventListener('change', function() {
+            const selectedCategory = this.value;
+            const announcements = document.querySelectorAll('.announcement-card');
+            
+            announcements.forEach(card => {
+                if (selectedCategory === 'todas' || card.dataset.category === selectedCategory) {
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.display = 'block';
+                        card.style.opacity = '1';
+                    }, 150);
+                } else {
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 150);
+                }
+            });
+            
+            // Update dynamic content based on filter
+            updateDynamicContent(selectedCategory);
+        });
+        
+        function updateDynamicContent(category) {
+            const summaryContent = document.querySelector('.summary-content');
+            const categoryInsights = {
+                'ia-contabilidad': 'IA en contabilidad muestra ROI 3x en 6 meses para MYPES, con adopción del 26% y herramientas desde $25/mes democratizando el acceso tecnológico. Perú con 22% adopción presenta mayor potencial de crecimiento.',
+                'pagos-digitales': 'Pagos digitales en Perú explotan con +89% interanual (591 transacciones/adulto), e-commerce $8.7M (+18%). 73% prevé reemplazo de tarjetas físicas en 5 años, creando oportunidades de reconciliación automática.',
+                'startups-fintech': 'México supera históricamente a Brasil en financiamiento VC ($474.1M vs $197.7M) con rondas consolidadas. LATAM atrae $2.6B total, indicando madurez del ecosistema regional.',
+                'regulaciones-banking': 'SBS crea Departamento Finanzas Abiertas con roadmap 2 años bajo Claudia Cánepa Silva. Open banking reduce auditorías 50% y acelera créditos MYPES de semanas a 24h.',
+                'todas': 'México alcanzó hito histórico superando a Brasil en financiamiento VC ($474.1M vs $197.7M), pagos digitales en Perú crecieron +89% interanual (591 transacciones/adulto), SBS lanzó Departamento Finanzas Abiertas con roadmap 2 años, ecosistema LATAM atrajo $2.6B (+73% vs 2023), IA en contabilidad creció 26% con ROI 3x en 6 meses para MYPES.'
+            };
+            
+            summaryContent.textContent = categoryInsights[category] || categoryInsights['todas'];
+        }
+        
+        // Summary Toggle
+        function toggleSummary() {
+            const expanded = document.getElementById('summaryExpanded');
+            const btn = document.querySelector('.expand-btn');
+            
+            if (expanded.style.display === 'none' || expanded.style.display === '') {
+                expanded.style.display = 'block';
+                btn.textContent = 'Contraer';
+            } else {
+                expanded.style.display = 'none';
+                btn.textContent = 'Expandir Análisis';
+            }
+        }
+        
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+        
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Performance optimization: Lazy load animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for lazy animation
+        document.querySelectorAll('.announcement-card, .chart-container').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
